@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sourav-mahajan-portfolio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: MONGO_DB_NAME
+        value: portfolio_db
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
